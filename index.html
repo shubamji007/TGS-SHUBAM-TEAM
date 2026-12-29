@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,10 +10,11 @@ body{margin:0;background:#090d18;color:#fff;font-family:Arial;padding:18px}
 header{padding:18px 0;border-bottom:1px solid #28334a}
 h1{color:#83a4ff;font-size:23px}
 h2{font-size:19px}
+h3{font-size:15px;color:#a9c5ff}
 small,.muted{color:#9ba9c2}
 .panel{background:#151d2e;padding:17px;border:1px solid #2a3650;border-radius:13px;margin:16px 0}
 input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #34415c;background:#0c1424;color:white}
-button{background:#4169e1;border:0;font-weight:bold}
+button{background:#4169e1;border:0;font-weight:bold;cursor:pointer}
 button.red{background:#a83c50}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{background:#151d2e;padding:15px;border-radius:12px}
@@ -22,12 +22,19 @@ button.red{background:#a83c50}
 table{width:100%;border-collapse:collapse;font-size:12px}
 td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #34415c}
 .wrap{overflow-x:auto}
-.hidden{display:none}
+.hidden{display:none!important}
 #message{color:#f6c66a;white-space:pre-wrap}
+.record{background:#1c2940;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.record button{padding:9px}
+.badge{color:#83a4ff}
+details{margin-top:10px;background:#101a2c;padding:10px;border-radius:8px}
+details select{margin:4px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+
 <header>
 <h1>◈ TGS SHUBAM TEAM</h1>
 <small>HR MANAGEMENT SYSTEM</small>
@@ -43,6 +50,7 @@ td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #34415c}
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="panel">
 <h2 id="welcome">Dashboard</h2>
 <button id="logoutBtn" class="red">LOGOUT</button>
@@ -55,7 +63,9 @@ td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #34415c}
 <div class="stat"><small>In Progress</small><strong id="progress">0</strong></div>
 </div>
 
+<!-- ADMIN PANEL -->
 <div id="adminPanel" class="hidden">
+
 <div class="panel">
 <h2>＋ Create HR Account</h2>
 <input id="hrName" placeholder="HR Full Name">
@@ -66,37 +76,108 @@ td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #34415c}
 
 <div class="panel">
 <h2>HR Team</h2>
-<div class="wrap"><table>
+<div class="wrap">
+<table>
 <thead><tr><th>HR Name</th><th>Email</th></tr></thead>
 <tbody id="hrList"></tbody>
-</table></div>
+</table>
 </div>
 </div>
 
+<!-- ADMIN ONLY WEEKLY PAYMENT -->
+<div id="paymentPanel" class="panel hidden">
+<h2>💰 Weekly HR Payment</h2>
+<p class="muted">Admin only • Weekly payment records</p>
+
+<input id="payHR" placeholder="HR Name">
+<input id="payWeek" placeholder="Week (Monday - Sunday)">
+<input id="payTotal" type="number" min="0" placeholder="Total Payment ₹">
+<input id="payAdvance" type="number" min="0" placeholder="Advance Payment ₹">
+<input id="payPaid" type="number" min="0" placeholder="Additional Paid Amount ₹">
+<input id="payDate" type="date">
+
+<button id="savePayment">SAVE PAYMENT</button>
+
+<h3>Weekly Payment History</h3>
+<input id="paymentSearch" placeholder="Search HR / Week">
+<div id="paymentList"></div>
+</div>
+
+</div>
+
+<!-- CANDIDATE REGISTRATION -->
 <div class="panel">
 <h2>＋ Add Candidate</h2>
+
 <form id="candidateForm">
 <input id="candidateName" placeholder="Candidate Name" required>
 <input id="candidatePhone" type="tel" placeholder="Mobile Number" required>
 <input id="candidatePin" inputmode="numeric" placeholder="PIN Code" required>
+
 <select id="candidateStatus">
 <option>Pending</option>
 <option>In Progress</option>
 <option>Completed</option>
 </select>
+
+<h3>Candidate KYC Tracking</h3>
+<div id="newKycFields"></div>
+
 <button type="submit">SAVE CANDIDATE</button>
 </form>
 </div>
 
+<!-- CANDIDATE RECORDS -->
 <div class="panel">
 <h2>Candidate Records</h2>
-<input id="search" placeholder="Search candidates..." >
+<input id="search" placeholder="Search candidates...">
 <button id="exportBtn">DOWNLOAD EXCEL-COMPATIBLE CSV</button>
-<div class="wrap"><table>
-<thead><tr><th>Candidate / HR</th><th>Phone</th><th>PIN</th><th>Status</th></tr></thead>
+
+<div class="wrap">
+<table>
+<thead>
+<tr>
+<th>Candidate / HR</th>
+<th>Phone</th>
+<th>PIN</th>
+<th>Status</th>
+</tr>
+</thead>
 <tbody id="candidateList"></tbody>
-</table></div>
+</table>
 </div>
+</div>
+
+<!-- ATTENDANCE -->
+<div class="panel">
+<h2>🕒 HR Attendance</h2>
+<p class="muted">Daily attendance and working time</p>
+
+<div id="adminAttendanceName" class="hidden">
+<input id="attHR" placeholder="HR Name">
+</div>
+
+<input id="attDate" type="date">
+
+<select id="attStatus">
+<option>Present</option>
+<option>Absent</option>
+<option>Half Day</option>
+</select>
+
+<label>Check In</label>
+<input id="attIn" type="time">
+
+<label>Check Out</label>
+<input id="attOut" type="time">
+
+<button id="saveAttendance">SAVE ATTENDANCE</button>
+
+<h3>Attendance Records</h3>
+<input id="attendanceSearch" placeholder="Search HR name">
+<div id="attendanceList"></div>
+</div>
+
 </section>
 
 <script type="module">
@@ -113,7 +194,6 @@ getFirestore,collection,doc,getDoc,getDocs,
 setDoc,addDoc,updateDoc,query,where
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Firebase configuration
 const firebaseConfig={
 apiKey:"AIzaSyA9ivyBnDVSlCyNp3ySSqW5g109uU3RDOM",
 authDomain:"tgs-shubam-team.firebaseapp.com",
@@ -124,29 +204,49 @@ appId:"1:407421605589:web:d188ebd9f6363f32c5745c",
 measurementId:"G-56TW96SWPY"
 };
 
-// Admin UID
 const ADMIN_UID="frQw6czDawSeXshgp6VYisZIgS62";
+
+const KYC=[
+"Angel One","Upstox","Bajaj","Choice KYC",
+"Lemon","Stocko","Axis SIP","ICICI SIP","Kotak SIP"
+];
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-// Separate authentication instance for creating HR accounts
 const creatorApp=initializeApp(firebaseConfig,"hrCreator");
 const creatorAuth=getAuth(creatorApp);
 
 let currentUser=null;
 let isAdmin=false;
+let profile=null;
 let candidates=[];
+let hrRecords=[];
 
 const $=id=>document.getElementById(id);
+const ref=(name)=>collection(db,name);
+
 function message(t){$("message").textContent=t;}
+
 function safe(t){
 return String(t??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+
+/* CREATE KYC FIELDS */
+$("newKycFields").innerHTML=KYC.map((k,i)=>`
+<label>${safe(k)}</label>
+<select id="newKyc${i}">
+<option>Pending</option>
+<option>Completed</option>
+</select>
+`).join("");
+
+/* LOGIN */
 $("loginBtn").onclick=async()=>{
 try{
 message("Logging in...");
@@ -159,20 +259,24 @@ message("");
 
 $("logoutBtn").onclick=()=>signOut(auth);
 
+/* AUTHENTICATION */
 onAuthStateChanged(auth,async user=>{
 currentUser=user;
+
 if(!user){
 $("login").classList.remove("hidden");
 $("dashboard").classList.add("hidden");
 return;
 }
+
 try{
 isAdmin=user.uid===ADMIN_UID;
-let profile;
+
 if(isAdmin){
 profile={name:"Shubam",role:"Admin"};
 }else{
 const snap=await getDoc(doc(db,"users",user.uid));
+
 if(!snap.exists()||snap.data().role!=="HR"){
 await signOut(auth);
 message("Account is not authorized. Contact Admin.");
@@ -180,94 +284,161 @@ return;
 }
 profile=snap.data();
 }
+
 $("login").classList.add("hidden");
 $("dashboard").classList.remove("hidden");
 $("adminPanel").classList.toggle("hidden",!isAdmin);
+$("paymentPanel").classList.toggle("hidden",!isAdmin);
+$("adminAttendanceName").classList.toggle("hidden",!isAdmin);
+
 $("welcome").textContent=profile.name+" – "+profile.role;
+
 await loadData();
-}catch(e){message("Access error: "+e.message);}
+
+}catch(e){
+message("Access error: "+e.message);
+}
 });
 
+/* LOAD DATA */
 async function loadData(){
 try{
 let snap;
+
 if(isAdmin){
-snap=await getDocs(collection(db,"candidates"));
+snap=await getDocs(ref("candidates"));
 }else{
 snap=await getDocs(query(
-collection(db,"candidates"),
+ref("candidates"),
 where("ownerUid","==",currentUser.uid)
 ));
 }
+
 candidates=snap.docs.map(d=>({id:d.id,...d.data()}));
+
 render();
-if(isAdmin) await loadHRs();
-}catch(e){message("Could not load records: "+e.message);}
+await loadAttendance();
+
+if(isAdmin){
+await loadHRs();
+await loadPayments();
+}
+}catch(e){
+message("Could not load records: "+e.message);
+}
 }
 
+/* HR LIST */
 async function loadHRs(){
-const snap=await getDocs(collection(db,"users"));
-$("hrList").innerHTML=snap.docs.map(d=>{
-const x=d.data();
-return `<tr><td>${safe(x.name)}</td><td>${safe(x.email)}</td></tr>`;
-}).join("");
+const snap=await getDocs(ref("users"));
+hrRecords=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+$("hrList").innerHTML=hrRecords.map(x=>`
+<tr>
+<td>${safe(x.name)}</td>
+<td>${safe(x.email)}</td>
+</tr>
+`).join("");
 }
 
+/* CREATE HR */
 $("createHR").onclick=async()=>{
 const name=$("hrName").value.trim();
 const email=$("hrEmail").value.trim();
 const password=$("hrPassword").value;
+
 if(!name||!email||password.length<6){
 message("Enter HR name, valid email and password of at least 6 characters.");
 return;
 }
+
 try{
 message("Creating HR account...");
+
 const credential=await createUserWithEmailAndPassword(
 creatorAuth,email,password
 );
+
 const newUser=credential.user;
+
 await setDoc(doc(db,"users",newUser.uid),{
-name,email,role:"HR",createdAt:new Date().toISOString()
+name,email,role:"HR",
+createdAt:new Date().toISOString()
 });
+
 await signOut(creatorAuth);
+
 $("hrName").value="";
 $("hrEmail").value="";
 $("hrPassword").value="";
+
 message("HR account created successfully.");
 await loadHRs();
+
 }catch(e){
 message("HR creation failed: "+e.message);
 }
 };
 
+/* SAVE CANDIDATE */
 $("candidateForm").onsubmit=async e=>{
 e.preventDefault();
+
 try{
-const profile=isAdmin?{name:"Shubam"}:
-(await getDoc(doc(db,"users",currentUser.uid))).data();
-await addDoc(collection(db,"candidates"),{
+const kyc={};
+KYC.forEach((k,i)=>{
+kyc[k]=$("newKyc"+i).value;
+});
+
+await addDoc(ref("candidates"),{
 name:$("candidateName").value.trim(),
 phone:$("candidatePhone").value.trim(),
 pin:$("candidatePin").value.trim(),
 status:$("candidateStatus").value,
+kyc,
 ownerUid:currentUser.uid,
 hrName:profile.name,
 createdAt:new Date().toISOString()
 });
+
 e.target.reset();
+KYC.forEach((k,i)=>$("newKyc"+i).value="Pending");
+
 message("Candidate saved successfully.");
 await loadData();
-}catch(e){message("Save failed: "+e.message);}
+
+}catch(e){
+message("Save failed: "+e.message);
+}
 };
 
+/* CANDIDATE RENDER */
 function render(){
 let list=candidates;
 const term=$("search").value.toLowerCase();
-list=list.filter(x=>(x.name+" "+x.hrName).toLowerCase().includes(term));
+
+list=list.filter(x=>
+(x.name+" "+x.hrName+" "+(x.phone||"")).toLowerCase().includes(term)
+);
+
 $("candidateList").innerHTML=list.map(x=>`
 <tr>
-<td>${safe(x.name)}<br><small>${safe(x.hrName)}</small></td>
+<td>
+<b>${safe(x.name)}</b><br>
+<small>${safe(x.hrName)}</small>
+<details>
+<summary>View / Update 9 KYC</summary>
+${KYC.map((k,i)=>`
+<label>${safe(k)}</label>
+<select class="kycUpdate"
+data-id="${safe(x.id)}"
+data-kyc="${safe(k)}">
+<option ${((x.kyc||{})[k]||"Pending")==="Pending"?"selected":""}>Pending</option>
+<option ${((x.kyc||{})[k]||"Pending")==="Completed"?"selected":""}>Completed</option>
+</select>
+`).join("")}
+</details>
+</td>
 <td>${safe(x.phone)}</td>
 <td>${safe(x.pin)}</td>
 <td>
@@ -277,38 +448,243 @@ $("candidateList").innerHTML=list.map(x=>`
 <option ${x.status==="Completed"?"selected":""}>Completed</option>
 </select>
 </td>
-</tr>`).join("");
+</tr>
+`).join("");
 
 $("total").textContent=candidates.length;
 $("pending").textContent=candidates.filter(x=>x.status==="Pending").length;
 $("completed").textContent=candidates.filter(x=>x.status==="Completed").length;
 $("progress").textContent=candidates.filter(x=>x.status==="In Progress").length;
 
-document.querySelectorAll(".status").forEach(el=>{
-el.onchange=async()=>{
-const item=candidates.find(x=>x.id===el.dataset.id);
+document.querySelectorAll(".status").forEach(control=>{
+control.onchange=async()=>{
 try{
-await updateDoc(doc(db,"candidates",item.id),{status:el.value});
+await updateDoc(doc(db,"candidates",control.dataset.id),{
+status:control.value
+});
 await loadData();
-}catch(e){message("Update failed: "+e.message);}
+}catch(e){message("Status update failed: "+e.message);}
+};
+});
+
+document.querySelectorAll(".kycUpdate").forEach(control=>{
+control.onchange=async()=>{
+try{
+const item=candidates.find(x=>x.id===control.dataset.id);
+const updated={...(item.kyc||{}),[control.dataset.kyc]:control.value};
+
+await updateDoc(doc(db,"candidates",item.id),{
+kyc:updated
+});
+
+await loadData();
+message("KYC status updated.");
+}catch(e){message("KYC update failed: "+e.message);}
 };
 });
 }
 
 $("search").oninput=render;
 
+/* WEEKLY PAYMENT - ADMIN ONLY */
+$("savePayment").onclick=async()=>{
+if(!isAdmin)return message("Admin access required.");
+
+const hr=$("payHR").value.trim();
+const week=$("payWeek").value.trim();
+const total=Number($("payTotal").value);
+const advance=Number($("payAdvance").value||0);
+const paid=Number($("payPaid").value||0);
+
+if(!hr||!week||$("payTotal").value===""){
+return message("Enter HR name, week and total payment.");
+}
+
+if(!Number.isFinite(total)||!Number.isFinite(advance)||
+!Number.isFinite(paid)||total<0||advance<0||paid<0||
+advance+paid>total){
+return message("Please check payment amounts.");
+}
+
+const pending=total-advance-paid;
+const status=pending===0?"Paid":
+(advance+paid>0?"Partially Paid":"Pending");
+
+try{
+await addDoc(ref("payments"),{
+hr,week,total,advance,paid,pending,
+date:$("payDate").value,
+status,
+createdAt:new Date().toISOString(),
+createdBy:currentUser.uid
+});
+
+$("payHR").value="";
+$("payWeek").value="";
+$("payTotal").value="";
+$("payAdvance").value="";
+$("payPaid").value="";
+$("payDate").value="";
+
+message("Weekly payment saved.");
+await loadPayments();
+
+}catch(e){
+message("Payment save failed: "+e.message);
+}
+};
+
+/* LOAD PAYMENTS */
+async function loadPayments(){
+if(!isAdmin)return;
+
+try{
+const snap=await getDocs(ref("payments"));
+const list=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+const term=$("paymentSearch").value.toLowerCase();
+
+$("paymentList").innerHTML=list
+.filter(x=>(x.hr+" "+x.week).toLowerCase().includes(term))
+.sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||""))
+.map(x=>`
+<div class="record">
+<b>${safe(x.hr)}</b>
+<p>Week: ${safe(x.week)}</p>
+<p>Total Payment: ₹${Number(x.total||0)}</p>
+<p>Advance Payment: ₹${Number(x.advance||0)}</p>
+<p>Additional Paid: ₹${Number(x.paid||0)}</p>
+<p>Pending Amount: ₹${Number(x.pending||0)}</p>
+<p>Payment Date: ${safe(x.date||"-")}</p>
+<b>${safe(x.status)}</b>
+<button class="red deletePayment" data-id="${safe(x.id)}">DELETE RECORD</button>
+</div>
+`).join("")||"<p>No payment records yet.</p>";
+
+document.querySelectorAll(".deletePayment").forEach(btn=>{
+btn.onclick=async()=>{
+if(!isAdmin)return;
+if(!confirm("Delete this payment record?"))return;
+try{
+await deleteDoc(doc(db,"payments",btn.dataset.id));
+await loadPayments();
+message("Payment record deleted.");
+}catch(e){message("Delete failed: "+e.message);}
+};
+});
+
+}catch(e){
+message("Payment loading failed: "+e.message);
+}
+}
+
+$("paymentSearch").oninput=loadPayments;
+
+/* ATTENDANCE */
+$("saveAttendance").onclick=async()=>{
+const hr=isAdmin?$("attHR").value.trim():profile.name;
+const date=$("attDate").value;
+
+if(!hr||!date)return message("Enter HR name and attendance date.");
+
+try{
+const attendanceQuery=isAdmin
+?query(ref("attendance"),where("hr","==",hr),where("date","==",date))
+:query(ref("attendance"),where("ownerUid","==",currentUser.uid),where("date","==",date));
+
+const existing=await getDocs(attendanceQuery);
+
+if(!existing.empty){
+return message("Attendance already exists for this HR and date.");
+}
+
+await addDoc(ref("attendance"),{
+hr,
+date,
+status:$("attStatus").value,
+checkin:$("attIn").value,
+checkout:$("attOut").value,
+ownerUid:currentUser.uid,
+createdAt:new Date().toISOString()
+});
+
+$("attHR").value="";
+$("attIn").value="";
+$("attOut").value="";
+
+message("Attendance saved successfully.");
+await loadAttendance();
+
+}catch(e){
+message("Attendance save failed: "+e.message);
+}
+};
+
+/* LOAD ATTENDANCE */
+async function loadAttendance(){
+try{
+let snap;
+
+if(isAdmin){
+snap=await getDocs(ref("attendance"));
+}else{
+snap=await getDocs(query(
+ref("attendance"),
+where("ownerUid","==",currentUser.uid)
+));
+}
+
+let list=snap.docs.map(d=>({id:d.id,...d.data()}));
+const term=$("attendanceSearch").value.toLowerCase();
+
+$("attendanceList").innerHTML=list
+.filter(x=>x.hr.toLowerCase().includes(term))
+.sort((a,b)=>b.date.localeCompare(a.date))
+.map(x=>`
+<div class="record">
+<b>${safe(x.hr)}</b>
+<p>Date: ${safe(x.date)}</p>
+<p>Status: ${safe(x.status)}</p>
+<p>Check In: ${safe(x.checkin||"-")}</p>
+<p>Check Out: ${safe(x.checkout||"-")}</p>
+</div>
+`).join("")||"<p>No attendance records yet.</p>";
+
+}catch(e){
+message("Attendance loading failed: "+e.message);
+}
+}
+
+$("attendanceSearch").oninput=loadAttendance;
+
+/* CSV EXPORT */
 $("exportBtn").onclick=()=>{
-const rows=[["Candidate","Phone","PIN","HR","Status","Date"],
-...candidates.map(x=>[
-x.name,x.phone,x.pin,x.hrName,x.status,x.createdAt
-])];
-const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+const rows=[
+["Candidate","Phone","PIN","HR","Status","Date",...KYC]
+];
+
+candidates.forEach(x=>{
+rows.push([
+x.name,x.phone,x.pin,x.hrName,x.status,x.createdAt,
+...KYC.map(k=>(x.kyc||{})[k]||"Pending")
+]);
+});
+
+const csv=rows.map(r=>r.map(v=>
+'"'+String(v??"").replace(/"/g,'""')+'"'
+).join(",")).join("\n");
+
 const a=document.createElement("a");
-a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+const url=URL.createObjectURL(new Blob(
+["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}
+));
+
+a.href=url;
 a.download="TGS-SHUBAM-REPORT.csv";
 a.click();
-URL.revokeObjectURL(a.href);
+URL.revokeObjectURL(url);
 };
+
 </script>
 </body>
 </html>
