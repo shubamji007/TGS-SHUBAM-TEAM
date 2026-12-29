@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TGS SHUBAM TEAM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#fff;font-family:Arial;padding:18px}
+header{padding:18px 0;border-bottom:1px solid #28334a}
+h1{color:#83a4ff;font-size:23px}
+h2{font-size:19px}
+small,.muted{color:#9ba9c2}
+.panel{background:#151d2e;padding:17px;border:1px solid #2a3650;border-radius:13px;margin:16px 0}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #34415c;background:#0c1424;color:white}
+button{background:#4169e1;border:0;font-weight:bold}
+button.red{background:#a83c50}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#151d2e;padding:15px;border-radius:12px}
+.stat strong{font-size:25px;color:#83a4ff;display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #34415c}
+.wrap{overflow-x:auto}
+.hidden{display:none}
+#message{color:#f6c66a;white-space:pre-wrap}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>◈ TGS SHUBAM TEAM</h1>
+<small>HR MANAGEMENT SYSTEM</small>
+</header>
+
+<p id="message"></p>
+
+<section id="login" class="panel">
+<h2>Secure Login</h2>
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">LOGIN</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<h2 id="welcome">Dashboard</h2>
+<button id="logoutBtn" class="red">LOGOUT</button>
+</div>
+
+<div class="stats">
+<div class="stat"><small>Total Candidates</small><strong id="total">0</strong></div>
+<div class="stat"><small>Pending</small><strong id="pending">0</strong></div>
+<div class="stat"><small>Completed</small><strong id="completed">0</strong></div>
+<div class="stat"><small>In Progress</small><strong id="progress">0</strong></div>
+</div>
+
+<div id="adminPanel" class="hidden">
+<div class="panel">
+<h2>＋ Create HR Account</h2>
+<input id="hrName" placeholder="HR Full Name">
+<input id="hrEmail" type="email" placeholder="HR Email">
+<input id="hrPassword" type="password" placeholder="Temporary Password (minimum 6 characters)">
+<button id="createHR">CREATE HR ACCOUNT</button>
+</div>
+
+<div class="panel">
+<h2>HR Team</h2>
+<div class="wrap"><table>
+<thead><tr><th>HR Name</th><th>Email</th></tr></thead>
+<tbody id="hrList"></tbody>
+</table></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>＋ Add Candidate</h2>
+<form id="candidateForm">
+<input id="candidateName" placeholder="Candidate Name" required>
+<input id="candidatePhone" type="tel" placeholder="Mobile Number" required>
+<input id="candidatePin" inputmode="numeric" placeholder="PIN Code" required>
+<select id="candidateStatus">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+</select>
+<button type="submit">SAVE CANDIDATE</button>
+</form>
+</div>
+
+<div class="panel">
+<h2>Candidate Records</h2>
+<input id="search" placeholder="Search candidates..." >
+<button id="exportBtn">DOWNLOAD EXCEL-COMPATIBLE CSV</button>
+<div class="wrap"><table>
+<thead><tr><th>Candidate / HR</th><th>Phone</th><th>PIN</th><th>Status</th></tr></thead>
+<tbody id="candidateList"></tbody>
+</table></div>
+</div>
+</section>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getAuth,onAuthStateChanged,signInWithEmailAndPassword,
+signOut,createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+getFirestore,collection,doc,getDoc,getDocs,
+setDoc,addDoc,updateDoc,query,where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Firebase configuration
+const firebaseConfig={
+apiKey:"AIzaSy9AivyBnDVSlCyNp3ySSqW5g109uU3RDOM",
+authDomain:"tgs-shubam-team.firebaseapp.com",
+projectId:"tgs-shubam-team",
+storageBucket:"tgs-shubam-team.firebasestorage.app",
+messagingSenderId:"407421605589",
+appId:"1:407421605589:web:d188ebd9f6363f32c5745c",
+measurementId:"G-56TW96SWPY"
+};
+
+// Admin UID
+const ADMIN_UID="frQw6czDawSeXshgp6VYisZIgS62";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+// Separate authentication instance for creating HR accounts
+const creatorApp=initializeApp(firebaseConfig,"hrCreator");
+const creatorAuth=getAuth(creatorApp);
+
+let currentUser=null;
+let isAdmin=false;
+let candidates=[];
+
+const $=id=>document.getElementById(id);
+function message(t){$("message").textContent=t;}
+function safe(t){
+return String(t??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+$("loginBtn").onclick=async()=>{
+try{
+message("Logging in...");
+await signInWithEmailAndPassword(
+auth,$("email").value.trim(),$("password").value
+);
+message("");
+}catch(e){message("Login failed: "+e.message);}
+};
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+currentUser=user;
+if(!user){
+$("login").classList.remove("hidden");
+$("dashboard").classList.add("hidden");
+return;
+}
+try{
+isAdmin=user.uid===ADMIN_UID;
+let profile;
+if(isAdmin){
+profile={name:"Shubam",role:"Admin"};
+}else{
+const snap=await getDoc(doc(db,"users",user.uid));
+if(!snap.exists()||snap.data().role!=="HR"){
+await signOut(auth);
+message("Account is not authorized. Contact Admin.");
+return;
+}
+profile=snap.data();
+}
+$("login").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("adminPanel").classList.toggle("hidden",!isAdmin);
+$("welcome").textContent=profile.name+" – "+profile.role;
+await loadData();
+}catch(e){message("Access error: "+e.message);}
+});
+
+async function loadData(){
+try{
+let snap;
+if(isAdmin){
+snap=await getDocs(collection(db,"candidates"));
+}else{
+snap=await getDocs(query(
+collection(db,"candidates"),
+where("ownerUid","==",currentUser.uid)
+));
+}
+candidates=snap.docs.map(d=>({id:d.id,...d.data()}));
+render();
+if(isAdmin) await loadHRs();
+}catch(e){message("Could not load records: "+e.message);}
+}
+
+async function loadHRs(){
+const snap=await getDocs(collection(db,"users"));
+$("hrList").innerHTML=snap.docs.map(d=>{
+const x=d.data();
+return `<tr><td>${safe(x.name)}</td><td>${safe(x.email)}</td></tr>`;
+}).join("");
+}
+
+$("createHR").onclick=async()=>{
+const name=$("hrName").value.trim();
+const email=$("hrEmail").value.trim();
+const password=$("hrPassword").value;
+if(!name||!email||password.length<6){
+message("Enter HR name, valid email and password of at least 6 characters.");
+return;
+}
+try{
+message("Creating HR account...");
+const credential=await createUserWithEmailAndPassword(
+creatorAuth,email,password
+);
+const newUser=credential.user;
+await setDoc(doc(db,"users",newUser.uid),{
+name,email,role:"HR",createdAt:new Date().toISOString()
+});
+await signOut(creatorAuth);
+$("hrName").value="";
+$("hrEmail").value="";
+$("hrPassword").value="";
+message("HR account created successfully.");
+await loadHRs();
+}catch(e){
+message("HR creation failed: "+e.message);
+}
+};
+
+$("candidateForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+const profile=isAdmin?{name:"Shubam"}:
+(await getDoc(doc(db,"users",currentUser.uid))).data();
+await addDoc(collection(db,"candidates"),{
+name:$("candidateName").value.trim(),
+phone:$("candidatePhone").value.trim(),
+pin:$("candidatePin").value.trim(),
+status:$("candidateStatus").value,
+ownerUid:currentUser.uid,
+hrName:profile.name,
+createdAt:new Date().toISOString()
+});
+e.target.reset();
+message("Candidate saved successfully.");
+await loadData();
+}catch(e){message("Save failed: "+e.message);}
+};
+
+function render(){
+let list=candidates;
+const term=$("search").value.toLowerCase();
+list=list.filter(x=>(x.name+" "+x.hrName).toLowerCase().includes(term));
+$("candidateList").innerHTML=list.map(x=>`
+<tr>
+<td>${safe(x.name)}<br><small>${safe(x.hrName)}</small></td>
+<td>${safe(x.phone)}</td>
+<td>${safe(x.pin)}</td>
+<td>
+<select data-id="${safe(x.id)}" class="status">
+<option ${x.status==="Pending"?"selected":""}>Pending</option>
+<option ${x.status==="In Progress"?"selected":""}>In Progress</option>
+<option ${x.status==="Completed"?"selected":""}>Completed</option>
+</select>
+</td>
+</tr>`).join("");
+
+$("total").textContent=candidates.length;
+$("pending").textContent=candidates.filter(x=>x.status==="Pending").length;
+$("completed").textContent=candidates.filter(x=>x.status==="Completed").length;
+$("progress").textContent=candidates.filter(x=>x.status==="In Progress").length;
+
+document.querySelectorAll(".status").forEach(el=>{
+el.onchange=async()=>{
+const item=candidates.find(x=>x.id===el.dataset.id);
+try{
+await updateDoc(doc(db,"candidates",item.id),{status:el.value});
+await loadData();
+}catch(e){message("Update failed: "+e.message);}
+};
+});
+}
+
+$("search").oninput=render;
+
+$("exportBtn").onclick=()=>{
+const rows=[["Candidate","Phone","PIN","HR","Status","Date"],
+...candidates.map(x=>[
+x.name,x.phone,x.pin,x.hrName,x.status,x.createdAt
+])];
+const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+a.download="TGS-SHUBAM-REPORT.csv";
+a.click();
+URL.revokeObjectURL(a.href);
+};
+</script>
+</body>
+</html>
