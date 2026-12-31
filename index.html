@@ -105,6 +105,85 @@ summary{cursor:pointer;color:#a9bdff;font-weight:750;font-size:12px}
 .modal-actions button{margin:0}
 .keep-btn{background:#1c2b46}
 .confirm-delete{background:linear-gradient(120deg,#c34d68,#8f304a)}
+
+/* WEEKLY HR RANKING */
+.ranking-panel{
+background:linear-gradient(145deg,#172744,#0d192d);
+border:1px solid rgba(109,145,255,.25);
+border-radius:18px;
+padding:20px;
+margin:17px 0;
+}
+.ranking-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+}
+.ranking-header h2{margin:0}
+.ranking-subtitle{
+font-size:11px;
+color:var(--muted);
+margin-top:5px;
+}
+.ranking-row{
+display:flex;
+align-items:center;
+gap:12px;
+padding:14px;
+margin:9px 0;
+border:1px solid var(--line);
+border-radius:13px;
+background:rgba(255,255,255,.025);
+}
+.ranking-position{
+width:35px;
+height:35px;
+display:grid;
+place-items:center;
+border-radius:11px;
+background:#233657;
+color:#c4d4ff;
+font-weight:900;
+flex-shrink:0;
+}
+.ranking-row.first .ranking-position{
+background:linear-gradient(135deg,#ffd66e,#d99525);
+color:#241707;
+}
+.ranking-row.second .ranking-position{
+background:linear-gradient(135deg,#dce5f5,#899bb8);
+color:#172033;
+}
+.ranking-row.third .ranking-position{
+background:linear-gradient(135deg,#d99a70,#925b3e);
+color:white;
+}
+.ranking-info{flex:1;min-width:0}
+.ranking-name{
+font-weight:850;
+font-size:13px;
+overflow-wrap:anywhere;
+}
+.ranking-week{
+font-size:10px;
+color:var(--muted);
+margin-top:3px;
+}
+.ranking-amount{
+font-weight:900;
+font-size:14px;
+color:var(--green);
+white-space:nowrap;
+}
+.ranking-empty{
+padding:20px;
+text-align:center;
+color:var(--muted);
+font-size:12px;
+}
+
 @media(min-width:900px){body{max-width:1440px;margin:0 auto}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){
 body{padding:14px}
@@ -117,6 +196,9 @@ body{padding:14px}
 .record button{width:100%;margin:7px 0 0}
 #dashboard>.panel:first-child{align-items:flex-start;flex-direction:column}
 #logoutBtn{width:100%}
+.ranking-panel{padding:15px}
+.ranking-row{padding:11px;gap:9px}
+.ranking-amount{font-size:12px}
 }
 </style>
 </head>
@@ -152,6 +234,20 @@ body{padding:14px}
 </div>
 
 <div id="mainDashboard">
+
+<!-- WEEKLY RANKING -->
+<div class="ranking-panel">
+<div class="ranking-header">
+<div>
+<h2>🏆 Weekly HR Ranking</h2>
+<div class="ranking-subtitle" id="rankingWeek">Loading weekly ranking...</div>
+</div>
+<span class="badge">MON – SUN</span>
+</div>
+<div id="weeklyRankingList">
+<div class="ranking-empty">Loading ranking...</div>
+</div>
+</div>
 
 <div class="stats">
 <div class="stat"><small>Total Candidates</small><strong id="total">0</strong></div>
@@ -335,7 +431,6 @@ const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const ref=n=>collection(db,n);
 
-// Separate Auth instance: creating HR will not replace Admin login.
 const creatorApp=initializeApp(firebaseConfig,"hrCreator");
 const creatorAuth=getAuth(creatorApp);
 
@@ -350,6 +445,8 @@ let stopPayments=null;
 let stopCandidates=null;
 let stopAttendance=null;
 let stopAdminPayments=null;
+let stopRanking=null;
+let rankingSyncBusy=false;
 
 function message(t){$("message").textContent=t}
 
@@ -377,10 +474,10 @@ return{start:dateStr(m),end:dateStr(s)};
 }
 
 function stopListeners(){
-[stopPayments,stopCandidates,stopAttendance,stopAdminPayments].forEach(f=>{
+[stopPayments,stopCandidates,stopAttendance,stopAdminPayments,stopRanking].forEach(f=>{
 if(f)f();
 });
-stopPayments=stopCandidates=stopAttendance=stopAdminPayments=null;
+stopPayments=stopCandidates=stopAttendance=stopAdminPayments=stopRanking=null;
 }
 
 $("newKycFields").innerHTML=KYC.map((k,i)=>`
@@ -456,6 +553,7 @@ $("mainDashboard").classList.remove("hidden");
 $("hrPaymentPanel").classList.add("hidden");
 
 await loadData();
+startRankingListener();
 
 }catch(e){
 message("Access error: "+e.message);
@@ -549,6 +647,7 @@ $("hrPassword").value="";
 message("HR account created successfully!");
 
 await loadHRs();
+await syncWeeklyEarnings();
 
 }catch(e){
 message("HR creation failed: "+e.message);
@@ -780,6 +879,102 @@ message("Payment save failed: "+e.message);
 }
 };
 
+// WEEKLY HR EARNINGS RANKING
+
+async function syncWeeklyEarnings(){
+
+if(!isAdmin||rankingSyncBusy)return;
+
+rankingSyncBusy=true;
+
+try{
+
+const range=weekRange();
+
+const currentPayments=paymentCache.filter(x=>
+x.date&&
+x.date>=range.start&&
+x.date<=range.end
+);
+
+const updates=hrRecords.map(async hr=>{
+
+const earning=currentPayments
+.filter(x=>x.hrUid===hr.id)
+.reduce((sum,x)=>sum+Number(x.total||0),0);
+
+const id=range.start+"_"+hr.id;
+
+await setDoc(doc(db,"weeklyEarnings",id),{
+hrUid:hr.id,
+hrName:hr.name,
+earning:earning,
+weekStart:range.start,
+weekEnd:range.end,
+updatedAt:new Date().toISOString()
+});
+
+});
+
+await Promise.all(updates);
+
+}catch(e){
+message("Ranking update failed: "+e.message);
+}finally{
+rankingSyncBusy=false;
+}
+
+}
+
+function startRankingListener(){
+
+if(stopRanking)stopRanking();
+
+const range=weekRange();
+
+$("rankingWeek").textContent=
+range.start+" to "+range.end;
+
+stopRanking=onSnapshot(ref("weeklyEarnings"),snapshot=>{
+
+const list=snapshot.docs
+.map(d=>({id:d.id,...d.data()}))
+.filter(x=>x.weekStart===range.start)
+.sort((a,b)=>Number(b.earning||0)-Number(a.earning||0));
+
+if(!list.length){
+
+$("weeklyRankingList").innerHTML=
+'<div class="ranking-empty">No weekly earnings available yet. Admin needs to initialize this week ranking.</div>';
+
+return;
+}
+
+$("weeklyRankingList").innerHTML=list.map((x,i)=>`
+
+<div class="ranking-row ${
+i===0?"first":i===1?"second":i===2?"third":""
+}">
+
+<div class="ranking-position">${i+1}</div>
+
+<div class="ranking-info">
+<div class="ranking-name">${safe(x.hrName||"HR")}</div>
+<div class="ranking-week">Weekly Earnings</div>
+</div>
+
+<div class="ranking-amount">${money(x.earning)}</div>
+
+</div>
+
+`).join("");
+
+},e=>{
+message("Ranking loading failed: "+e.message);
+});
+
+}
+
 // ADMIN PAYMENT LISTENER
 function startAdminPaymentListener(){
 if(stopAdminPayments)stopAdminPayments();
@@ -787,6 +982,7 @@ if(stopAdminPayments)stopAdminPayments();
 stopAdminPayments=onSnapshot(ref("payments"),s=>{
 paymentCache=s.docs.map(d=>({id:d.id,...d.data()}));
 renderAdminPayments();
+syncWeeklyEarnings();
 },e=>message("Payment loading failed: "+e.message));
 }
 
