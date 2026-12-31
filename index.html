@@ -414,7 +414,6 @@ return;
 }
 profile=s.data();
 
-// Watch HR profile. If Admin removes the profile, end dashboard access.
 stopProfile=onSnapshot(doc(db,"users",user.uid),async snap=>{
 if(!snap.exists()||snap.data().role!=="HR"){
 message("Your HR dashboard access has been removed by Admin.");
@@ -457,9 +456,36 @@ if(isAdmin){await loadHRs();startAdminPaymentListener()}
 }catch(e){message("Could not load records: "+e.message)}
 }
 
+// CLEANUP: remove ranking docs for HR profiles that no longer exist
+async function cleanupOrphanRankings(){
+if(!isAdmin)return;
+
+try{
+// Wait for any active ranking sync to finish before deleting old records.
+while(rankingSyncBusy){
+await new Promise(resolve=>setTimeout(resolve,150));
+}
+
+const activeIds=new Set(hrRecords.map(hr=>hr.id));
+const snapshot=await getDocs(ref("weeklyEarnings"));
+
+const orphanDocs=snapshot.docs.filter(d=>{
+const data=d.data();
+return !data.hrUid || !activeIds.has(data.hrUid);
+});
+
+if(orphanDocs.length){
+await Promise.all(orphanDocs.map(d=>deleteDoc(d.ref)));
+}
+}catch(e){
+message("Ranking cleanup failed: "+e.message);
+}
+}
+
 // HR LIST + REMOVE BUTTON
 async function loadHRs(){
 if(!isAdmin)return;
+
 let s=await getDocs(ref("users"));
 hrRecords=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.role==="HR");
 
@@ -473,9 +499,12 @@ $("hrList").innerHTML=hrRecords.map(x=>`
 
 $("payHR").innerHTML='<option value="">Select HR Account</option>'+
 hrRecords.map(x=>`<option value="${safe(x.id)}">${safe(x.name)} (${safe(x.email)})</option>`).join("");
+
+// Automatically clean old ranking entries after loading active HR profiles.
+await cleanupOrphanRankings();
 }
 
-// Remove only Firestore HR profile, not Firebase Authentication account
+// REMOVE HR + ALL THEIR RANKING ENTRIES
 $("hrList").addEventListener("click",async e=>{
 const btn=e.target.closest(".remove-hr");
 if(!btn)return;
@@ -486,18 +515,45 @@ const hr=hrRecords.find(x=>x.id===uid);
 if(!hr)return;
 
 if(!confirm(
-"Remove "+(hr.name||"this HR")+" from dashboard?\n\n"+
-"Only the Firestore HR profile will be deleted.\n"+
-"Firebase Authentication account will NOT be deleted."
+"Remove "+(hr.name||"this HR")+"?\n\n"+
+"HR profile and all weekly ranking entries will be deleted.\n"+
+"Payment history and Authentication account will remain."
 ))return;
 
 btn.disabled=true;
 btn.textContent="REMOVING...";
 
 try{
+// Remove this HR from active in-memory records first.
+hrRecords=hrRecords.filter(x=>x.id!==uid);
+
+// Delete the HR Firestore profile.
 await deleteDoc(doc(db,"users",uid));
-message("HR profile removed. Authentication account remains unchanged.");
+
+// Wait for ranking sync to finish, then delete every ranking document
+// belonging to this HR (including previous weeks).
+while(rankingSyncBusy){
+await new Promise(resolve=>setTimeout(resolve,150));
+}
+
+const rankingQuery=query(
+ref("weeklyEarnings"),
+where("hrUid","==",uid)
+);
+const rankingSnapshot=await getDocs(rankingQuery);
+
+if(!rankingSnapshot.empty){
+await Promise.all(
+rankingSnapshot.docs.map(d=>deleteDoc(d.ref))
+);
+}
+
+// Refresh active HR list and clean any remaining orphan ranking docs.
 await loadHRs();
+
+// Refresh the visible ranking listener.
+message("HR removed successfully. All ranking entries deleted. Payment history preserved.");
+
 }catch(err){
 message("HR removal failed: "+err.message);
 btn.disabled=false;
