@@ -97,6 +97,7 @@ summary{cursor:pointer;color:#a9bdff;font-weight:750;font-size:12px}
 .candidate-table-wrap td,.candidate-table-wrap th{padding:14px 16px}
 .candidate-table-wrap td select{min-width:115px;min-height:36px;padding:8px;margin:0;font-size:11px}
 .delete-candidate{width:auto;min-width:92px;min-height:34px;padding:8px 11px;background:rgba(255,75,105,.12);color:#ff9aaa;border:1px solid rgba(255,113,136,.28)}
+.remove-hr{width:auto;min-height:34px;padding:7px 12px;margin:0;background:linear-gradient(120deg,#c34d68,#87364f)}
 #deleteModal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(2,7,17,.78);backdrop-filter:blur(9px)}
 .delete-dialog{width:min(100%,410px);padding:25px;border:1px solid rgba(255,113,136,.25);border-radius:20px;background:linear-gradient(145deg,#19263d,#0d1729)}
 .delete-dialog p{color:#a9b8d0;font-size:13px}
@@ -105,85 +106,24 @@ summary{cursor:pointer;color:#a9bdff;font-weight:750;font-size:12px}
 .modal-actions button{margin:0}
 .keep-btn{background:#1c2b46}
 .confirm-delete{background:linear-gradient(120deg,#c34d68,#8f304a)}
-
-/* WEEKLY HR RANKING */
 .ranking-panel{
 background:linear-gradient(145deg,#172744,#0d192d);
 border:1px solid rgba(109,145,255,.25);
-border-radius:18px;
-padding:20px;
-margin:17px 0;
+border-radius:18px;padding:20px;margin:17px 0
 }
-.ranking-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-margin-bottom:15px;
-}
+.ranking-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
 .ranking-header h2{margin:0}
-.ranking-subtitle{
-font-size:11px;
-color:var(--muted);
-margin-top:5px;
-}
-.ranking-row{
-display:flex;
-align-items:center;
-gap:12px;
-padding:14px;
-margin:9px 0;
-border:1px solid var(--line);
-border-radius:13px;
-background:rgba(255,255,255,.025);
-}
-.ranking-position{
-width:35px;
-height:35px;
-display:grid;
-place-items:center;
-border-radius:11px;
-background:#233657;
-color:#c4d4ff;
-font-weight:900;
-flex-shrink:0;
-}
-.ranking-row.first .ranking-position{
-background:linear-gradient(135deg,#ffd66e,#d99525);
-color:#241707;
-}
-.ranking-row.second .ranking-position{
-background:linear-gradient(135deg,#dce5f5,#899bb8);
-color:#172033;
-}
-.ranking-row.third .ranking-position{
-background:linear-gradient(135deg,#d99a70,#925b3e);
-color:white;
-}
+.ranking-subtitle{font-size:11px;color:var(--muted);margin-top:5px}
+.ranking-row{display:flex;align-items:center;gap:12px;padding:14px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.ranking-position{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#233657;color:#c4d4ff;font-weight:900;flex-shrink:0}
+.ranking-row.first .ranking-position{background:linear-gradient(135deg,#ffd66e,#d99525);color:#241707}
+.ranking-row.second .ranking-position{background:linear-gradient(135deg,#dce5f5,#899bb8);color:#172033}
+.ranking-row.third .ranking-position{background:linear-gradient(135deg,#d99a70,#925b3e);color:white}
 .ranking-info{flex:1;min-width:0}
-.ranking-name{
-font-weight:850;
-font-size:13px;
-overflow-wrap:anywhere;
-}
-.ranking-week{
-font-size:10px;
-color:var(--muted);
-margin-top:3px;
-}
-.ranking-amount{
-font-weight:900;
-font-size:14px;
-color:var(--green);
-white-space:nowrap;
-}
-.ranking-empty{
-padding:20px;
-text-align:center;
-color:var(--muted);
-font-size:12px;
-}
-
+.ranking-name{font-weight:850;font-size:13px;overflow-wrap:anywhere}
+.ranking-week{font-size:10px;color:var(--muted);margin-top:3px}
+.ranking-amount{font-weight:900;font-size:14px;color:var(--green);white-space:nowrap}
+.ranking-empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
 @media(min-width:900px){body{max-width:1440px;margin:0 auto}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){
 body{padding:14px}
@@ -204,7 +144,6 @@ body{padding:14px}
 </head>
 
 <body>
-
 <header>
 <div>
 <h1>◈ TGS SHUBAM TEAM</h1>
@@ -222,7 +161,6 @@ body{padding:14px}
 </section>
 
 <section id="dashboard" class="hidden">
-
 <div class="panel">
 <h2 id="welcome">Dashboard</h2>
 <button id="logoutBtn" class="red">LOGOUT</button>
@@ -234,8 +172,6 @@ body{padding:14px}
 </div>
 
 <div id="mainDashboard">
-
-<!-- WEEKLY RANKING -->
 <div class="ranking-panel">
 <div class="ranking-header">
 <div>
@@ -244,9 +180,7 @@ body{padding:14px}
 </div>
 <span class="badge">MON – SUN</span>
 </div>
-<div id="weeklyRankingList">
-<div class="ranking-empty">Loading ranking...</div>
-</div>
+<div id="weeklyRankingList"><div class="ranking-empty">Loading ranking...</div></div>
 </div>
 
 <div class="stats">
@@ -257,7 +191,6 @@ body{padding:14px}
 </div>
 
 <div id="adminPanel" class="hidden">
-
 <div class="panel">
 <h2>＋ Create HR Account</h2>
 <p class="muted">Create an HR login account from Admin Dashboard.</p>
@@ -271,7 +204,7 @@ body{padding:14px}
 <h2>HR Team</h2>
 <div class="wrap">
 <table>
-<thead><tr><th>HR Name</th><th>Email</th></tr></thead>
+<thead><tr><th>HR Name</th><th>Email</th><th>Action</th></tr></thead>
 <tbody id="hrList"></tbody>
 </table>
 </div>
@@ -292,7 +225,6 @@ body{padding:14px}
 <input id="paymentSearch" placeholder="Search HR / Week">
 <div id="paymentList"></div>
 </div>
-
 </div>
 
 <div class="panel">
@@ -302,9 +234,7 @@ body{padding:14px}
 <input id="candidatePhone" type="tel" placeholder="Mobile Number" required>
 <input id="candidatePin" inputmode="numeric" placeholder="PIN Code" required>
 <select id="candidateStatus">
-<option>Pending</option>
-<option>In Progress</option>
-<option>Completed</option>
+<option>Pending</option><option>In Progress</option><option>Completed</option>
 </select>
 <h3>Candidate KYC Tracking</h3>
 <div id="newKycFields"></div>
@@ -320,21 +250,16 @@ body{padding:14px}
 <p class="muted">Manage candidate details, KYC progress and access.</p>
 </div>
 <div class="candidate-count">
-<strong id="candidateCount">0</strong>
-<span>RECORDS</span>
+<strong id="candidateCount">0</strong><span>RECORDS</span>
 </div>
 </div>
 <div class="candidate-toolbar">
-<div class="search-wrap">
-<input id="search" placeholder="Search name, HR or phone...">
-</div>
+<div class="search-wrap"><input id="search" placeholder="Search name, HR or phone..."></div>
 <button id="exportBtn" class="export-btn">⇩ EXPORT CSV</button>
 </div>
 <div class="wrap candidate-table-wrap">
 <table>
-<thead>
-<tr><th>Candidate / HR</th><th>Phone</th><th>PIN</th><th>Status</th><th>Action</th></tr>
-</thead>
+<thead><tr><th>Candidate / HR</th><th>Phone</th><th>PIN</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="candidateList"></tbody>
 </table>
 </div>
@@ -343,25 +268,16 @@ body{padding:14px}
 <div class="panel">
 <h2>🕒 HR Attendance</h2>
 <p class="muted">Daily attendance and working time</p>
-<div id="adminAttendanceName" class="hidden">
-<input id="attHR" placeholder="HR Name">
-</div>
+<div id="adminAttendanceName" class="hidden"><input id="attHR" placeholder="HR Name"></div>
 <input id="attDate" type="date">
-<select id="attStatus">
-<option>Present</option>
-<option>Absent</option>
-<option>Half Day</option>
-</select>
-<label>Check In</label>
-<input id="attIn" type="time">
-<label>Check Out</label>
-<input id="attOut" type="time">
+<select id="attStatus"><option>Present</option><option>Absent</option><option>Half Day</option></select>
+<label>Check In</label><input id="attIn" type="time">
+<label>Check Out</label><input id="attOut" type="time">
 <button id="saveAttendance">SAVE ATTENDANCE</button>
 <h3>Attendance Records</h3>
 <input id="attendanceSearch" placeholder="Search HR name">
 <div id="attendanceList"></div>
 </div>
-
 </div>
 
 <div id="hrPaymentPanel" class="hidden">
@@ -380,7 +296,6 @@ body{padding:14px}
 <div id="hrPaymentHistory"><p>Open Payment Dashboard to load payments.</p></div>
 </div>
 </div>
-
 </section>
 
 <div id="deleteModal" class="hidden" role="dialog" aria-modal="true">
@@ -395,14 +310,11 @@ body{padding:14px}
 </div>
 
 <script type="module">
-
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
 import{
 getAuth,onAuthStateChanged,signInWithEmailAndPassword,
 createUserWithEmailAndPassword,signOut
 }from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
 import{
 getFirestore,collection,doc,getDoc,getDocs,addDoc,setDoc,
 updateDoc,deleteDoc,query,where,onSnapshot
@@ -419,11 +331,7 @@ measurementId:"G-56TW96SWPY"
 };
 
 const ADMIN_UID="frQw6czDawSeXshgp6VYisZIgS62";
-
-const KYC=[
-"Angel One","Upstox","Bajaj","Choice KYC","Lemon",
-"Stocko","Axis SIP","ICICI SIP","Kotak SIP"
-];
+const KYC=["Angel One","Upstox","Bajaj","Choice KYC","Lemon","Stocko","Axis SIP","ICICI SIP","Kotak SIP"];
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -434,58 +342,34 @@ const ref=n=>collection(db,n);
 const creatorApp=initializeApp(firebaseConfig,"hrCreator");
 const creatorAuth=getAuth(creatorApp);
 
-let currentUser=null;
-let isAdmin=false;
-let profile=null;
-let candidates=[];
-let hrRecords=[];
-let paymentCache=[];
+let currentUser=null,isAdmin=false,profile=null;
+let candidates=[],hrRecords=[],paymentCache=[];
 let editingPaymentId=null;
-let stopPayments=null;
-let stopCandidates=null;
-let stopAttendance=null;
-let stopAdminPayments=null;
-let stopRanking=null;
+let stopPayments=null,stopCandidates=null,stopAttendance=null;
+let stopAdminPayments=null,stopRanking=null,stopProfile=null;
 let rankingSyncBusy=false;
 
 function message(t){$("message").textContent=t}
-
 function safe(t){
-return String(t??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function money(n){
-return "₹"+Number(n||0).toLocaleString("en-IN");
-}
-
-function dateStr(d){
-return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
-
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function dateStr(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function weekRange(){
 let n=new Date(),m=new Date(n);
-m.setDate(n.getDate()-(n.getDay()+6)%7);
-m.setHours(0,0,0,0);
-let s=new Date(m);
-s.setDate(m.getDate()+6);
+m.setDate(n.getDate()-(n.getDay()+6)%7);m.setHours(0,0,0,0);
+let s=new Date(m);s.setDate(m.getDate()+6);
 return{start:dateStr(m),end:dateStr(s)};
 }
 
 function stopListeners(){
-[stopPayments,stopCandidates,stopAttendance,stopAdminPayments,stopRanking].forEach(f=>{
-if(f)f();
-});
-stopPayments=stopCandidates=stopAttendance=stopAdminPayments=stopRanking=null;
+[stopPayments,stopCandidates,stopAttendance,stopAdminPayments,stopRanking,stopProfile].forEach(f=>{if(f)f()});
+stopPayments=stopCandidates=stopAttendance=stopAdminPayments=stopRanking=stopProfile=null;
 }
 
 $("newKycFields").innerHTML=KYC.map((k,i)=>`
 <label>${safe(k)}</label>
-<select id="newKyc${i}">
-<option>Pending</option>
-<option>Completed</option>
-</select>
+<select id="newKyc${i}"><option>Pending</option><option>Completed</option></select>
 `).join("");
 
 function showHRPage(p){
@@ -497,24 +381,14 @@ $("mainDashboardBtn").classList.toggle("active",!pay);
 $("paymentDashboardBtn").classList.toggle("active",pay);
 if(pay)startHRPaymentListener();
 }
-
 $("mainDashboardBtn").onclick=()=>showHRPage("main");
 $("paymentDashboardBtn").onclick=()=>showHRPage("payment");
 
 $("loginBtn").onclick=async()=>{
-try{
-message("Logging in...");
-await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-message("");
-}catch(e){
-message("Login failed: "+e.message);
-}
+try{message("Logging in...");await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);message("")}
+catch(e){message("Login failed: "+e.message)}
 };
-
-$("logoutBtn").onclick=async()=>{
-stopListeners();
-await signOut(auth);
-};
+$("logoutBtn").onclick=async()=>{stopListeners();await signOut(auth)};
 
 onAuthStateChanged(auth,async user=>{
 stopListeners();
@@ -533,14 +407,28 @@ if(isAdmin){
 profile={name:"Shubam",role:"Admin"};
 }else{
 let s=await getDoc(doc(db,"users",user.uid));
-
 if(!s.exists()||s.data().role!=="HR"){
 await signOut(auth);
 message("Account is not authorized. Contact Admin.");
 return;
 }
-
 profile=s.data();
+
+// Watch HR profile. If Admin removes the profile, end dashboard access.
+stopProfile=onSnapshot(doc(db,"users",user.uid),async snap=>{
+if(!snap.exists()||snap.data().role!=="HR"){
+message("Your HR dashboard access has been removed by Admin.");
+stopListeners();
+await signOut(auth);
+return;
+}
+profile=snap.data();
+$("welcome").textContent=profile.name+" – "+profile.role;
+},err=>{
+message("Profile check failed: "+err.message);
+stopListeners();
+signOut(auth);
+});
 }
 
 $("login").classList.add("hidden");
@@ -554,179 +442,142 @@ $("hrPaymentPanel").classList.add("hidden");
 
 await loadData();
 startRankingListener();
-
-}catch(e){
-message("Access error: "+e.message);
-}
+}catch(e){message("Access error: "+e.message)}
 });
 
 async function loadData(){
 try{
-let q=isAdmin
-?ref("candidates")
-:query(ref("candidates"),where("ownerUid","==",currentUser.uid));
-
+let q=isAdmin?ref("candidates"):query(ref("candidates"),where("ownerUid","==",currentUser.uid));
 stopCandidates=onSnapshot(q,s=>{
-candidates=s.docs.map(d=>({id:d.id,...d.data()}));
-render();
+candidates=s.docs.map(d=>({id:d.id,...d.data()}));render();
 },e=>message("Candidate loading failed: "+e.message));
 
 await loadAttendance();
-
-if(isAdmin){
-await loadHRs();
-startAdminPaymentListener();
+if(isAdmin){await loadHRs();startAdminPaymentListener()}
+}catch(e){message("Could not load records: "+e.message)}
 }
 
-}catch(e){
-message("Could not load records: "+e.message);
-}
-}
-
+// HR LIST + REMOVE BUTTON
 async function loadHRs(){
+if(!isAdmin)return;
 let s=await getDocs(ref("users"));
-
-hrRecords=s.docs
-.map(d=>({id:d.id,...d.data()}))
-.filter(x=>x.role==="HR");
+hrRecords=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.role==="HR");
 
 $("hrList").innerHTML=hrRecords.map(x=>`
-<tr><td>${safe(x.name)}</td><td>${safe(x.email)}</td></tr>
-`).join("");
+<tr>
+<td><b>${safe(x.name)}</b></td>
+<td>${safe(x.email)}</td>
+<td><button type="button" class="remove-hr" data-uid="${safe(x.id)}">REMOVE</button></td>
+</tr>
+`).join("")||'<tr><td colspan="3">No HR accounts found.</td></tr>';
 
 $("payHR").innerHTML='<option value="">Select HR Account</option>'+
-hrRecords.map(x=>`
-<option value="${safe(x.id)}">${safe(x.name)} (${safe(x.email)})</option>
-`).join("");
+hrRecords.map(x=>`<option value="${safe(x.id)}">${safe(x.name)} (${safe(x.email)})</option>`).join("");
 }
+
+// Remove only Firestore HR profile, not Firebase Authentication account
+$("hrList").addEventListener("click",async e=>{
+const btn=e.target.closest(".remove-hr");
+if(!btn)return;
+if(!isAdmin)return message("Only Admin can remove HR.");
+
+const uid=btn.dataset.uid;
+const hr=hrRecords.find(x=>x.id===uid);
+if(!hr)return;
+
+if(!confirm(
+"Remove "+(hr.name||"this HR")+" from dashboard?\n\n"+
+"Only the Firestore HR profile will be deleted.\n"+
+"Firebase Authentication account will NOT be deleted."
+))return;
+
+btn.disabled=true;
+btn.textContent="REMOVING...";
+
+try{
+await deleteDoc(doc(db,"users",uid));
+message("HR profile removed. Authentication account remains unchanged.");
+await loadHRs();
+}catch(err){
+message("HR removal failed: "+err.message);
+btn.disabled=false;
+btn.textContent="REMOVE";
+}
+});
 
 // CREATE HR ACCOUNT
 $("createHR").onclick=async()=>{
-if(!isAdmin){
-message("Only Admin can create HR accounts.");
-return;
-}
-
+if(!isAdmin)return message("Only Admin can create HR accounts.");
 const name=$("hrName").value.trim();
 const email=$("hrEmail").value.trim();
 const password=$("hrPassword").value;
-
-if(!name||!email||password.length<6){
-message("Enter HR name, valid email and password of at least 6 characters.");
-return;
-}
+if(!name||!email||password.length<6)return message("Enter HR name, valid email and password of at least 6 characters.");
 
 const btn=$("createHR");
-btn.disabled=true;
-btn.textContent="CREATING HR...";
-
+btn.disabled=true;btn.textContent="CREATING HR...";
 let newUser=null;
 
 try{
 message("Creating HR account...");
-
-const credential=await createUserWithEmailAndPassword(
-creatorAuth,email,password
-);
-
+const credential=await createUserWithEmailAndPassword(creatorAuth,email,password);
 newUser=credential.user;
-
 await setDoc(doc(db,"users",newUser.uid),{
-name:name,
-email:email,
-role:"HR",
-createdAt:new Date().toISOString()
+name,email,role:"HR",createdAt:new Date().toISOString()
 });
-
 await signOut(creatorAuth);
-
-$("hrName").value="";
-$("hrEmail").value="";
-$("hrPassword").value="";
-
+$("hrName").value="";$("hrEmail").value="";$("hrPassword").value="";
 message("HR account created successfully!");
-
-await loadHRs();
-await syncWeeklyEarnings();
-
+await loadHRs();await syncWeeklyEarnings();
 }catch(e){
 message("HR creation failed: "+e.message);
-
-if(newUser){
-message("Auth account was created, but profile saving may have failed. Check Firestore before retrying. Error: "+e.message);
-}
-}finally{
-btn.disabled=false;
-btn.textContent="CREATE HR ACCOUNT";
-}
+if(newUser)message("Auth account was created, but profile saving may have failed. Check Firestore before retrying. Error: "+e.message);
+}finally{btn.disabled=false;btn.textContent="CREATE HR ACCOUNT"}
 };
 
 // ADD CANDIDATE
 $("candidateForm").onsubmit=async e=>{
 e.preventDefault();
-
 try{
-let kyc={};
-KYC.forEach((k,i)=>kyc[k]=$("newKyc"+i).value);
-
+let kyc={};KYC.forEach((k,i)=>kyc[k]=$("newKyc"+i).value);
 await addDoc(ref("candidates"),{
 name:$("candidateName").value.trim(),
 phone:$("candidatePhone").value.trim(),
 pin:$("candidatePin").value.trim(),
-status:$("candidateStatus").value,
-kyc,
-ownerUid:currentUser.uid,
-hrName:profile.name,
+status:$("candidateStatus").value,kyc,
+ownerUid:currentUser.uid,hrName:profile.name,
 createdAt:new Date().toISOString()
 });
-
 e.target.reset();
 KYC.forEach((k,i)=>$("newKyc"+i).value="Pending");
 message("Candidate saved successfully.");
-
-}catch(e){
-message("Save failed: "+e.message);
-}
+}catch(e){message("Save failed: "+e.message)}
 };
 
 // CANDIDATE RENDER
 function render(){
 let t=$("search").value.toLowerCase();
-
-let list=candidates.filter(x=>
-(x.name+" "+x.hrName+" "+(x.phone||"")).toLowerCase().includes(t)
-);
+let list=candidates.filter(x=>(x.name+" "+x.hrName+" "+(x.phone||"")).toLowerCase().includes(t));
 
 $("candidateList").innerHTML=list.map(x=>`
 <tr>
-<td>
-<b>${safe(x.name)}</b><br>
-<small>${safe(x.hrName)}</small>
-<details>
-<summary>View / Update 9 KYC</summary>
+<td><b>${safe(x.name)}</b><br><small>${safe(x.hrName)}</small>
+<details><summary>View / Update 9 KYC</summary>
 ${KYC.map(k=>`
 <label>${safe(k)}</label>
 <select class="kycUpdate" data-id="${safe(x.id)}" data-kyc="${safe(k)}">
 <option ${((x.kyc||{})[k]||"Pending")==="Pending"?"selected":""}>Pending</option>
 <option ${((x.kyc||{})[k]||"Pending")==="Completed"?"selected":""}>Completed</option>
-</select>
-`).join("")}
+</select>`).join("")}
 </details>
 </td>
-<td>${safe(x.phone)}</td>
-<td>${safe(x.pin)}</td>
-<td>
-<select class="status" data-id="${safe(x.id)}">
+<td>${safe(x.phone)}</td><td>${safe(x.pin)}</td>
+<td><select class="status" data-id="${safe(x.id)}">
 <option ${x.status==="Pending"?"selected":""}>Pending</option>
 <option ${x.status==="In Progress"?"selected":""}>In Progress</option>
 <option ${x.status==="Completed"?"selected":""}>Completed</option>
-</select>
-</td>
-<td>
-<button type="button" class="delete-candidate" data-id="${safe(x.id)}">⌫ DELETE</button>
-</td>
-</tr>
-`).join("");
+</select></td>
+<td><button type="button" class="delete-candidate" data-id="${safe(x.id)}">⌫ DELETE</button></td>
+</tr>`).join("");
 
 $("total").textContent=candidates.length;
 $("candidateCount").textContent=list.length;
@@ -736,263 +587,141 @@ $("progress").textContent=candidates.filter(x=>x.status==="In Progress").length;
 
 document.querySelectorAll(".status").forEach(c=>{
 c.onchange=async()=>{
-try{
-await updateDoc(doc(db,"candidates",c.dataset.id),{status:c.value});
-}catch(e){
-message("Status update failed: "+e.message);
-}
+try{await updateDoc(doc(db,"candidates",c.dataset.id),{status:c.value})}
+catch(e){message("Status update failed: "+e.message)}
 };
 });
-
 document.querySelectorAll(".kycUpdate").forEach(c=>{
 c.onchange=async()=>{
 try{
 let x=candidates.find(x=>x.id===c.dataset.id);
-await updateDoc(doc(db,"candidates",x.id),{
-kyc:{...(x.kyc||{}),[c.dataset.kyc]:c.value}
-});
+await updateDoc(doc(db,"candidates",x.id),{kyc:{...(x.kyc||{}),[c.dataset.kyc]:c.value}});
 message("KYC status updated.");
-}catch(e){
-message("KYC update failed: "+e.message);
-}
+}catch(e){message("KYC update failed: "+e.message)}
 };
 });
 }
-
 $("search").oninput=render;
 
 // DELETE CANDIDATE
 let pendingDeleteCandidateId=null;
-
-function closeCandidateDelete(){
-pendingDeleteCandidateId=null;
-$("deleteModal").classList.add("hidden");
-}
-
+function closeCandidateDelete(){pendingDeleteCandidateId=null;$("deleteModal").classList.add("hidden")}
 function openCandidateDelete(id){
 let item=candidates.find(x=>x.id===id);
 if(!item)return;
-
-if(!isAdmin&&item.ownerUid!==currentUser.uid){
-message("You can delete only candidates assigned to your account.");
-return;
-}
-
+if(!isAdmin&&item.ownerUid!==currentUser.uid)return message("You can delete only candidates assigned to your account.");
 pendingDeleteCandidateId=id;
 $("deleteCandidateName").textContent=item.name||"this candidate";
 $("deleteModal").classList.remove("hidden");
 }
-
 $("candidateList").addEventListener("click",e=>{
 let b=e.target.closest(".delete-candidate");
 if(b)openCandidateDelete(b.dataset.id);
 });
-
 $("cancelCandidateDelete").onclick=closeCandidateDelete;
-
-$("deleteModal").addEventListener("click",e=>{
-if(e.target===$("deleteModal"))closeCandidateDelete();
-});
+$("deleteModal").addEventListener("click",e=>{if(e.target===$("deleteModal"))closeCandidateDelete()});
 
 $("confirmCandidateDelete").onclick=async()=>{
 let id=pendingDeleteCandidateId;
 let item=candidates.find(x=>x.id===id);
-
 if(!id||!item)return closeCandidateDelete();
-
-if(!isAdmin&&item.ownerUid!==currentUser.uid){
-closeCandidateDelete();
-return message("Permission denied.");
-}
+if(!isAdmin&&item.ownerUid!==currentUser.uid){closeCandidateDelete();return message("Permission denied.")}
 
 let btn=$("confirmCandidateDelete");
-btn.disabled=true;
-btn.textContent="DELETING...";
-
+btn.disabled=true;btn.textContent="DELETING...";
 try{
 await deleteDoc(doc(db,"candidates",id));
 closeCandidateDelete();
 message("Candidate deleted successfully.");
-}catch(e){
-message("Candidate delete failed: "+e.message);
-}finally{
-btn.disabled=false;
-btn.textContent="DELETE RECORD";
-}
+}catch(e){message("Candidate delete failed: "+e.message)}
+finally{btn.disabled=false;btn.textContent="DELETE RECORD"}
 };
 
 // PAYMENT FORM
 function clearPaymentForm(){
-$("payHR").value="";
-$("payWeek").value="";
-$("payTotal").value="";
-$("payAdvance").value="";
-$("payPaid").value="";
-$("payDate").value="";
-editingPaymentId=null;
-$("savePayment").textContent="SAVE PAYMENT";
+$("payHR").value="";$("payWeek").value="";$("payTotal").value="";
+$("payAdvance").value="";$("payPaid").value="";$("payDate").value="";
+editingPaymentId=null;$("savePayment").textContent="SAVE PAYMENT";
 $("cancelEdit").classList.add("hidden");
 }
-
 $("cancelEdit").onclick=clearPaymentForm;
 
 $("savePayment").onclick=async()=>{
 if(!isAdmin)return message("Admin access required.");
-
-let uid=$("payHR").value;
-let hr=hrRecords.find(x=>x.id===uid);
-let week=$("payWeek").value.trim();
-let total=Number($("payTotal").value);
-let advance=Number($("payAdvance").value||0);
-let paid=Number($("payPaid").value||0);
-
-if(!hr||!week||$("payTotal").value===""){
-return message("Select HR and enter week and total payment.");
-}
-
-if(![total,advance,paid].every(Number.isFinite)||
-total<0||advance<0||paid<0||advance+paid>total){
-return message("Please check payment amounts.");
-}
+let uid=$("payHR").value,hr=hrRecords.find(x=>x.id===uid);
+let week=$("payWeek").value.trim(),total=Number($("payTotal").value);
+let advance=Number($("payAdvance").value||0),paid=Number($("payPaid").value||0);
+if(!hr||!week||$("payTotal").value==="")return message("Select HR and enter week and total payment.");
+if(![total,advance,paid].every(Number.isFinite)||total<0||advance<0||paid<0||advance+paid>total)return message("Please check payment amounts.");
 
 let pending=total-advance-paid;
 let status=pending===0?"Paid":advance+paid>0?"Partially Paid":"Pending";
-
-let data={
-hr:hr.name,hrUid:hr.id,week,total,advance,paid,pending,
-date:$("payDate").value,status,updatedAt:new Date().toISOString()
-};
+let data={hr:hr.name,hrUid:hr.id,week,total,advance,paid,pending,date:$("payDate").value,status,updatedAt:new Date().toISOString()};
 
 try{
-if(editingPaymentId){
-await updateDoc(doc(db,"payments",editingPaymentId),data);
-message("Payment updated. HR dashboard will update live.");
-}else{
-await addDoc(ref("payments"),{
-...data,createdAt:new Date().toISOString(),createdBy:currentUser.uid
-});
-message("Payment saved. HR dashboard will update live.");
-}
+if(editingPaymentId){await updateDoc(doc(db,"payments",editingPaymentId),data);message("Payment updated. HR dashboard will update live.")}
+else{await addDoc(ref("payments"),{...data,createdAt:new Date().toISOString(),createdBy:currentUser.uid});message("Payment saved. HR dashboard will update live.")}
 clearPaymentForm();
-}catch(e){
-message("Payment save failed: "+e.message);
-}
+}catch(e){message("Payment save failed: "+e.message)}
 };
 
 // WEEKLY HR EARNINGS RANKING
-
 async function syncWeeklyEarnings(){
-
 if(!isAdmin||rankingSyncBusy)return;
-
 rankingSyncBusy=true;
-
 try{
-
 const range=weekRange();
-
-const currentPayments=paymentCache.filter(x=>
-x.date&&
-x.date>=range.start&&
-x.date<=range.end
-);
-
+const currentPayments=paymentCache.filter(x=>x.date&&x.date>=range.start&&x.date<=range.end);
 const updates=hrRecords.map(async hr=>{
-
-const earning=currentPayments
-.filter(x=>x.hrUid===hr.id)
-.reduce((sum,x)=>sum+Number(x.total||0),0);
-
+const earning=currentPayments.filter(x=>x.hrUid===hr.id).reduce((sum,x)=>sum+Number(x.total||0),0);
 const id=range.start+"_"+hr.id;
-
 await setDoc(doc(db,"weeklyEarnings",id),{
-hrUid:hr.id,
-hrName:hr.name,
-earning:earning,
-weekStart:range.start,
-weekEnd:range.end,
-updatedAt:new Date().toISOString()
+hrUid:hr.id,hrName:hr.name,earning,
+weekStart:range.start,weekEnd:range.end,updatedAt:new Date().toISOString()
 });
-
 });
-
 await Promise.all(updates);
-
-}catch(e){
-message("Ranking update failed: "+e.message);
-}finally{
-rankingSyncBusy=false;
-}
-
+}catch(e){message("Ranking update failed: "+e.message)}
+finally{rankingSyncBusy=false}
 }
 
 function startRankingListener(){
-
 if(stopRanking)stopRanking();
-
 const range=weekRange();
-
-$("rankingWeek").textContent=
-range.start+" to "+range.end;
-
+$("rankingWeek").textContent=range.start+" to "+range.end;
 stopRanking=onSnapshot(ref("weeklyEarnings"),snapshot=>{
-
-const list=snapshot.docs
-.map(d=>({id:d.id,...d.data()}))
+const list=snapshot.docs.map(d=>({id:d.id,...d.data()}))
 .filter(x=>x.weekStart===range.start)
 .sort((a,b)=>Number(b.earning||0)-Number(a.earning||0));
-
 if(!list.length){
-
-$("weeklyRankingList").innerHTML=
-'<div class="ranking-empty">No weekly earnings available yet. Admin needs to initialize this week ranking.</div>';
-
+$("weeklyRankingList").innerHTML='<div class="ranking-empty">No weekly earnings available yet. Admin needs to initialize this week ranking.</div>';
 return;
 }
-
 $("weeklyRankingList").innerHTML=list.map((x,i)=>`
-
-<div class="ranking-row ${
-i===0?"first":i===1?"second":i===2?"third":""
-}">
-
+<div class="ranking-row ${i===0?"first":i===1?"second":i===2?"third":""}">
 <div class="ranking-position">${i+1}</div>
-
 <div class="ranking-info">
 <div class="ranking-name">${safe(x.hrName||"HR")}</div>
 <div class="ranking-week">Weekly Earnings</div>
 </div>
-
 <div class="ranking-amount">${money(x.earning)}</div>
-
-</div>
-
-`).join("");
-
-},e=>{
-message("Ranking loading failed: "+e.message);
-});
-
+</div>`).join("");
+},e=>message("Ranking loading failed: "+e.message));
 }
 
 // ADMIN PAYMENT LISTENER
 function startAdminPaymentListener(){
 if(stopAdminPayments)stopAdminPayments();
-
 stopAdminPayments=onSnapshot(ref("payments"),s=>{
 paymentCache=s.docs.map(d=>({id:d.id,...d.data()}));
-renderAdminPayments();
-syncWeeklyEarnings();
+renderAdminPayments();syncWeeklyEarnings();
 },e=>message("Payment loading failed: "+e.message));
 }
 
 function renderAdminPayments(){
 let term=$("paymentSearch").value.toLowerCase();
-
-let list=paymentCache.filter(x=>
-(x.hr+" "+x.week).toLowerCase().includes(term)
-).sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||""));
-
+let list=paymentCache.filter(x=>(x.hr+" "+x.week).toLowerCase().includes(term))
+.sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||""));
 $("paymentList").innerHTML=list.map(x=>`
 <div class="record">
 <b>${safe(x.hr)}</b>
@@ -1005,78 +734,47 @@ $("paymentList").innerHTML=list.map(x=>`
 <b>${safe(x.status)}</b>
 <button class="editPayment" data-id="${safe(x.id)}">EDIT PAYMENT</button>
 <button class="red deletePayment" data-id="${safe(x.id)}">DELETE RECORD</button>
-</div>
-`).join("")||"<p>No payment records yet.</p>";
+</div>`).join("")||"<p>No payment records yet.</p>";
 
 document.querySelectorAll(".editPayment").forEach(b=>{
 b.onclick=()=>{
 let x=paymentCache.find(p=>p.id===b.dataset.id);
 if(!x)return;
-
-$("payHR").value=x.hrUid||"";
-$("payWeek").value=x.week||"";
-$("payTotal").value=x.total??0;
-$("payAdvance").value=x.advance??0;
-$("payPaid").value=x.paid??0;
-$("payDate").value=x.date||"";
-
-editingPaymentId=x.id;
-$("savePayment").textContent="UPDATE PAYMENT";
+$("payHR").value=x.hrUid||"";$("payWeek").value=x.week||"";
+$("payTotal").value=x.total??0;$("payAdvance").value=x.advance??0;
+$("payPaid").value=x.paid??0;$("payDate").value=x.date||"";
+editingPaymentId=x.id;$("savePayment").textContent="UPDATE PAYMENT";
 $("cancelEdit").classList.remove("hidden");
 $("paymentPanel").scrollIntoView({behavior:"smooth"});
 };
 });
-
 document.querySelectorAll(".deletePayment").forEach(b=>{
 b.onclick=async()=>{
 if(!isAdmin||!confirm("Delete this payment record?"))return;
-
-try{
-await deleteDoc(doc(db,"payments",b.dataset.id));
-message("Payment record deleted.");
-}catch(e){
-message("Delete failed: "+e.message);
-}
+try{await deleteDoc(doc(db,"payments",b.dataset.id));message("Payment record deleted.")}
+catch(e){message("Delete failed: "+e.message)}
 };
 });
 }
-
 $("paymentSearch").oninput=renderAdminPayments;
 
 // HR PAYMENT DASHBOARD
 function startHRPaymentListener(){
 if(isAdmin||!currentUser)return;
-
 if(stopPayments)stopPayments();
-
 $("hrPaymentHistory").innerHTML="<p>Loading payments...</p>";
-
 let q=query(ref("payments"),where("hrUid","==",currentUser.uid));
-
 stopPayments=onSnapshot(q,s=>{
 let list=s.docs.map(d=>({id:d.id,...d.data()}));
-
 let life=list.reduce((a,x)=>a+Number(x.total||0),0);
-
-let received=list.reduce((a,x)=>
-a+Number(x.advance||0)+Number(x.paid||0),0);
-
-let pending=list.reduce((a,x)=>
-a+Number(x.pending??(
-Number(x.total||0)-Number(x.advance||0)-Number(x.paid||0)
-)),0);
-
+let received=list.reduce((a,x)=>a+Number(x.advance||0)+Number(x.paid||0),0);
+let pending=list.reduce((a,x)=>a+Number(x.pending??(Number(x.total||0)-Number(x.advance||0)-Number(x.paid||0))),0);
 let r=weekRange();
-
-let weekly=list.filter(x=>
-x.date&&x.date>=r.start&&x.date<=r.end
-).reduce((a,x)=>a+Number(x.total||0),0);
-
+let weekly=list.filter(x=>x.date&&x.date>=r.start&&x.date<=r.end).reduce((a,x)=>a+Number(x.total||0),0);
 $("lifeEarning").textContent=money(life);
 $("weekEarning").textContent=money(weekly);
 $("totalReceived").textContent=money(received);
 $("totalPending").textContent=money(pending);
-
 $("hrPaymentHistory").innerHTML=list
 .sort((a,b)=>(b.date||b.createdAt||"").localeCompare(a.date||a.createdAt||""))
 .map(x=>`
@@ -1089,9 +787,7 @@ $("hrPaymentHistory").innerHTML=list
 <p>Pending: ${money(x.pending??(Number(x.total||0)-Number(x.advance||0)-Number(x.paid||0)))}</p>
 <p>Payment Date: ${safe(x.date||"-")}</p>
 <b class="badge">${safe(x.status||"Pending")}</b>
-</div>
-`).join("")||"<p>No payment records found yet.</p>";
-
+</div>`).join("")||"<p>No payment records found yet.</p>";
 },e=>{
 message("HR payment loading failed: "+e.message);
 $("hrPaymentHistory").innerHTML="<p>Unable to load payment history. Check Firestore Rules and hrUid.</p>";
@@ -1102,44 +798,27 @@ $("hrPaymentHistory").innerHTML="<p>Unable to load payment history. Check Firest
 $("saveAttendance").onclick=async()=>{
 let hr=isAdmin?$("attHR").value.trim():profile.name;
 let date=$("attDate").value;
-
 if(!hr||!date)return message("Enter HR name and attendance date.");
-
 try{
-let q=isAdmin
-?query(ref("attendance"),where("hr","==",hr),where("date","==",date))
-:query(ref("attendance"),where("ownerUid","==",currentUser.uid),where("date","==",date));
-
+let q=isAdmin?query(ref("attendance"),where("hr","==",hr),where("date","==",date)):query(ref("attendance"),where("ownerUid","==",currentUser.uid),where("date","==",date));
 let s=await getDocs(q);
-
 if(!s.empty)return message("Attendance already exists for this HR and date.");
-
 await addDoc(ref("attendance"),{
 hr,date,status:$("attStatus").value,
 checkin:$("attIn").value,checkout:$("attOut").value,
 ownerUid:currentUser.uid,createdAt:new Date().toISOString()
 });
-
 if(isAdmin)$("attHR").value="";
-$("attIn").value="";
-$("attOut").value="";
+$("attIn").value="";$("attOut").value="";
 message("Attendance saved successfully.");
-
-}catch(e){
-message("Attendance save failed: "+e.message);
-}
+}catch(e){message("Attendance save failed: "+e.message)}
 };
 
 async function loadAttendance(){
-let q=isAdmin
-?ref("attendance")
-:query(ref("attendance"),where("ownerUid","==",currentUser.uid));
-
+let q=isAdmin?ref("attendance"):query(ref("attendance"),where("ownerUid","==",currentUser.uid));
 stopAttendance=onSnapshot(q,s=>{
 let term=$("attendanceSearch").value.toLowerCase();
-
 let list=s.docs.map(d=>({id:d.id,...d.data()}));
-
 $("attendanceList").innerHTML=list
 .filter(x=>(x.hr||"").toLowerCase().includes(term))
 .sort((a,b)=>(b.date||"").localeCompare(a.date||""))
@@ -1150,44 +829,22 @@ $("attendanceList").innerHTML=list
 <p>Status: ${safe(x.status)}</p>
 <p>Check In: ${safe(x.checkin||"-")}</p>
 <p>Check Out: ${safe(x.checkout||"-")}</p>
-</div>
-`).join("")||"<p>No attendance records yet.</p>";
-
+</div>`).join("")||"<p>No attendance records yet.</p>";
 },e=>message("Attendance loading failed: "+e.message));
 }
-
 $("attendanceSearch").oninput=()=>loadAttendance();
 
 // CSV EXPORT
 $("exportBtn").onclick=()=>{
-let rows=[
-["Candidate","Phone","PIN","HR","Status","Date",...KYC]
-];
-
-candidates.forEach(x=>{
-rows.push([
-x.name,x.phone,x.pin,x.hrName,x.status,x.createdAt,
-...KYC.map(k=>(x.kyc||{})[k]||"Pending")
-]);
-});
-
-let csv=rows.map(r=>
-r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")
-).join("\n");
-
+let rows=[["Candidate","Phone","PIN","HR","Status","Date",...KYC]];
+candidates.forEach(x=>rows.push([x.name,x.phone,x.pin,x.hrName,x.status,x.createdAt,...KYC.map(k=>(x.kyc||{})[k]||"Pending")]));
+let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
 let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-
-a.href=url;
-a.download="TGS-SHUBAM-REPORT.csv";
-document.body.appendChild(a);
-a.click();
-a.remove();
-
+let url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="TGS-SHUBAM-REPORT.csv";
+document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
-
 </script>
 </body>
 </html>
